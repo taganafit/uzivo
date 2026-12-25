@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tagana 1-on-1</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#a3267f"><meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#19151d);--ink:light-dark(#1f1b24,#f5eff4);--card:light-dark(#fff,#241e29);--soft:light-dark(#f7eef4,#30263a);--line:light-dark(#dccfd8,#4a3f50);--mut:light-dark(#655c69,#b9adbb);--mag:light-dark(#a3267f,#c23a9a);--magt:light-dark(#8a1e6b,#f49ad6);--teal:light-dark(#0b7a70,#0e8176);--tealt:light-dark(#0b6b62,#62d6c9);--red:light-dark(#b3261e,#ff9d94)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+h1{font-size:32px;line-height:1.05;margin:0;letter-spacing:-.02em}h2{font-size:19px;margin:0 0 8px}
+</style></head><body>
+<style>
+header{background:#a3267f;color:#fff}
+header>div,main{max-width:1100px;margin:auto;padding-inline:16px}
+header>div{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding-block:8px}
+header b{font-size:20px;letter-spacing:.02em}header nav{display:flex;gap:4px}
+header button{min-height:44px;border:0;background:none;color:#fff;padding:0 14px;border-radius:99px;font-weight:600}
+header button[aria-pressed=true]{background:#fff;color:#8a1e6b}
+header{padding-top:env(safe-area-inset-top,0px)}
+#st{font-size:14px;margin-left:auto}
+main{padding-block:20px 190px}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+label{display:block;font-size:14px;font-weight:600;color:var(--mut);margin:10px 0 4px}
+input,select,textarea{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;background:var(--bg);font-size:16px}textarea{min-height:72px;display:block}
+.g2,.g3,.g4{display:grid;gap:0 10px;grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.btn{flex:none;max-width:100%;min-height:46px;border-radius:99px;border:1.5px solid var(--mag);padding:0 20px;font-weight:700;background:var(--mag);color:#fff}
+.btn.t{background:var(--teal);border-color:var(--teal)}.btn.o{background:none;border-color:var(--line);color:var(--ink)}.btn.s{padding:0 14px;min-height:44px}
+.btn:disabled{opacity:.45}
+.lnk{background:none;border:0;min-height:44px;padding:0 6px;font-weight:600;color:var(--tealt)}.lnk.r{color:var(--red)}
+.row{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.mt{color:var(--mut);font-size:14px;display:block}.nm{font-weight:650}
+.li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.li:first-child{border-top:0}
+.cl{display:block;width:100%;text-align:left}.cls{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}.cls .card{margin:0}
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--line)}.dots i.d{background:var(--teal);border-color:var(--teal)}
+.punch{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.punch button{width:48px;height:48px;border-radius:50%;border:2px solid var(--mag);background:none;font-weight:700;padding:0}
+.punch .e{border-style:dashed;border-color:var(--line);color:var(--mut)}.punch .d{background:var(--teal);border-color:var(--teal);color:#fff}
+.punch [aria-pressed=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--mag)}
+.cols{display:grid;gap:18px;align-items:start}.side{display:none}.side.open{display:block}
+@media(min-width:900px){.cols{grid-template-columns:minmax(0,1fr) 370px}.side{display:block;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}.ph{display:none}}
+.x{border-top:1px solid var(--line)}.x:first-child{border:0}.xh{display:flex;align-items:center;gap:6px}
+.xt{flex:1;display:flex;gap:10px;align-items:center;text-align:left;background:none;border:0;padding:10px 0;min-height:58px}
+.no{flex:0 0 28px;height:28px;border-radius:50%;background:var(--soft);color:var(--magt);font-weight:700;font-size:14px;display:grid;place-items:center}
+.ic{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:none;padding:0;flex:none}
+.ed{padding:0 0 12px}.last{color:var(--tealt);font-size:14px;font-weight:600;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.chips button{min-height:44px;padding:0 13px;border-radius:99px;border:1.5px solid var(--line);background:none;font-size:14px;font-weight:600}.chips [aria-pressed=true]{background:var(--soft);border-color:var(--mag);color:var(--magt)}
+.set{display:grid;grid-template-columns:28px 1fr 1fr 60px;gap:8px;align-items:center;margin-top:8px}.set input{text-align:center;font-weight:650}
+.set.h{font-size:14px;color:var(--mut);text-align:center;margin-top:4px}
+.ok{height:46px;border-radius:10px;border:2px solid var(--teal);background:none;font-size:20px;color:var(--tealt)}.ok[aria-pressed=true]{background:var(--teal);color:#fff}
+#tm{position:fixed;inset:auto 0 0;background:#1f1b24;color:#fff;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));z-index:3}
+#tm.w{background:#a3267f}#tm>div{max-width:1068px;margin:auto;display:flex;align-items:center;gap:12px}
+#tn{flex:1;font-weight:650;line-height:1.25}#tt{font-size:40px;font-weight:750;line-height:1;font-variant-numeric:tabular-nums}
+#tm button{min-height:46px;border-radius:99px;border:1.5px solid #fff;background:none;color:#fff;padding:0 14px;font-weight:700}
+#msg{position:fixed;inset:auto 16px 88px;margin:auto;max-width:460px;background:var(--ink);color:var(--bg);border-radius:12px;padding:6px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;z-index:4;font-weight:600}
+#msg button{background:none;border:0;min-height:44px;font-weight:800;text-decoration:underline}
+[hidden]{display:none!important}
+.warn{background:var(--soft);border-radius:12px;padding:12px 14px;margin-bottom:14px}
+summary{min-height:44px;display:flex;align-items:center;font-weight:650;color:var(--tealt);cursor:pointer}
+@media(max-width:600px){#tm>div{flex-wrap:wrap;gap:4px 10px}#tn{flex:1 0 100%}#tt{flex:1}#msg{bottom:120px}}
+</style>
+<header><div><b>TAGANA 1-on-1</b><nav><button data-a="nav" data-v="list" id="nl">Clients</button><button data-a="nav" data-v="lib" id="nb">Library</button></nav><span id="st" role="status">Loading…</span></div></header>
+<main id="app"><h1>Clients</h1><p>Loading…</p></main>
+<div id="tm" hidden><div><span id="tn"></span><span id="tt"></span><button data-a="tpause" id="tp">Pause</button><button data-a="tskip">Skip</button><button data-a="tstop" aria-label="Close timer">✕</button></div></div>
+<input type="file" id="rf" accept=".json,application/json" hidden>
+<div id="msg" role="status" hidden><span id="mx"></span><button data-a="undo" id="mu">Undo</button></div>
+<script>
+{
+const $=i=>document.getElementById(i),app=$('app'),clone=o=>JSON.parse(JSON.stringify(o));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const pl=(n,a,b)=>n+' '+(n===1?a:b);
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>iso(new Date());
+const dat=s=>{const p=String(s||'').split('-');return p.length===3?+p[2]+' '+'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[p[1]-1]+' '+p[0]:''};
+const plus=(s,w)=>{const p=s.split('-');return iso(new Date(+p[0],p[1]-1,+p[2]+w*7))};
+// packages: [name, sessions, valid weeks]
+const PK={starter:['Starter',6,6],progress:['Progress',10,10],commitment:['Commitment',16,16],single:['Single session',1,0]};
+const MUS=['Legs','Glutes','Back','Chest','Shoulders','Biceps','Triceps','Core','Cardio','Warm-up','Stretching'];
+const EQ=['Dumbbells','Barbell','Machine','Cable','Bodyweight','Resistance band','Kettlebell','Other'];
+// id, Serbian, English, muscles, equipment, technique
+const BASE=[
+[1, "Čučanj sa sopstvenom težinom", "Bodyweight squat", 0, 4, "Keep heels on the floor"],
+[2, "Veslanje sa elastičnom trakom", "Band row", 2, 5, "Shoulders down"],
+[3, "Potisak sa bučicama (klupa)", "Dumbbell bench press", 3, 0, "Squeeze shoulder blades"],
+[4, "Potisak sa šipkom (klupa)", "Barbell bench press", 3, 1, "Feet firmly on the floor"],
+[5, "Chest press na spravi", "Machine chest press", 3, 2, "Back against the pad"],
+[6, "Sklekovi", "Push-ups", 3, 4, "Body in one line"],
+[7, "Razvlačenje sa kablovima", "Cable fly", 3, 3, "Don't lock the elbows"],
+[8, "Potisak za ramena (bučice)", "Dumbbell shoulder press", 4, 0, "Brace the core"],
+[9, "Bočno podizanje (bučice)", "Lateral raise", 4, 0, "Elbows slightly bent"],
+[10, "Pregib sa bučicama", "Dumbbell curl", 5, 0, "Don't swing the torso"],
+[11, "Pregib sa šipkom", "Barbell curl", 5, 1, "Elbows close to the body"],
+[12, "Pregib na kablu", "Cable curl", 5, 3, "Keep elbows still"],
+[13, "Triceps na kablu (potisak dole)", "Triceps pushdown", 6, 3, "Only the forearms move"],
+[14, "Triceps sa bučicom iznad glave", "Overhead triceps extension", 6, 0, "Elbows close to the head"],
+[15, "Triceps sklekovi na klupi", "Bench dips", 6, 4, "Shoulders down"],
+[16, "Veslanje sa bučicom", "One-arm dumbbell row", 2, 0, "Keep the back flat"],
+[17, "Zgib na lat spravi", "Lat pulldown", 2, 2, "Chest up"],
+[18, "Čučanj sa bučicom (goblet)", "Goblet squat", 0, 0, "Knees follow the toes"],
+[19, "Iskorak unazad", "Reverse lunge", 0, 4, "Torso upright"],
+[20, "Hip thrust", "Hip thrust", 1, 1, "Chin slightly tucked"],
+[21, "Glute bridge", "Glute bridge", 1, 4, "Squeeze the glutes"],
+[22, "Odnoženje na kablu", "Cable kickback", 1, 3, "Keep the torso still"],
+[23, "Plank", "Plank", 7, 4, "Don't let the lower back sag"],
+[24, "Mrtvi kukac (dead bug)", "Dead bug", 7, 4, "Lower back pressed to the floor"],
+[25, "Veslački ergometar", "Rowing machine", 8, 2, "Legs, torso, arms, in that order"],
+[26, "Bicikl", "Stationary bike", 8, 2, "Keep the back flat"],
+[27, "Trčanje na traci (intervali)", "Treadmill intervals", 8, 2, "Watch the heart rate"],
+[28, "Skakanje vijače", "Jump rope", 8, 7, "Small, low jumps"],
+[29, "Jumping jacks", "Jumping jacks", 8, 4, "Land softly"],
+[30, "Krugovi rukama", "Arm circles", 9, 4, "Shoulders relaxed"],
+[31, "Mačka–krava", "Cat-cow", 9, 4, "Move with the breath"],
+[32, "Kruženje kukovima", "Hip circles", 9, 4, "Feet firmly planted"],
+[33, "Istezanje prednje lože", "Quad stretch", 10, 4, "Knees together"],
+[34, "Istezanje zadnje lože", "Hamstring stretch", 10, 4, "Don't round the back"],
+[35, "Istezanje grudi na dovratku", "Doorway chest stretch", 10, 4, "Shoulder relaxed"],
+[36, "Istezanje pregibača kuka", "Hip flexor stretch", 10, 4, "Torso upright"],
+[37, "Čučanj sa šipkom", "Barbell back squat", 0, 1, "Knees follow the toes"],
+[38, "Bugarski čučanj", "Bulgarian split squat", 0, 0, "Weight on the front heel"],
+[39, "Leg press", "Leg press", 0, 2, "Lower back against the pad"],
+[40, "Ekstenzija nogu na spravi", "Leg extension", 0, 2, "No jerking"],
+[41, "Pregib nogu na spravi", "Leg curl", 0, 2, "Keep the hips still"],
+[42, "Penjanje na klupu", "Step-up", 0, 0, "Don't push off the back leg"],
+[43, "Podizanje na prste", "Calf raise", 0, 2, "Hold one second at the top"],
+[44, "Mrtvo dizanje", "Deadlift", 1, 1, "Bar close to the legs"],
+[45, "Rumunsko mrtvo dizanje", "Romanian deadlift", 1, 0, "Push the hips back"],
+[46, "Veslanje na kablu (sedeći)", "Seated cable row", 2, 3, "Chest up"],
+[47, "Face pull", "Face pull", 4, 3, "Elbows high"],
+[48, "Pallof press", "Pallof press", 7, 3, "Don't let the torso rotate"],
+[49, "Farmerski hod", "Farmer’s carry", 7, 0, "Stand tall, short steps"],
+[50, "Kettlebell zamah", "Kettlebell swing", 1, 6, "Power comes from the hips"]];
+const D={clients:{},lib:{},circuits:{}};
+const BC={k1:{n:'Full body, 20 minutes',rounds:3,work:40,rest:20,ex:['v29','v1','v6','v23','v21']},k2:{n:'Cardio circuit',rounds:4,work:30,rest:30,ex:['v29','v28','v25']},k3:{n:'Upper body',rounds:3,work:40,rest:20,ex:['v6','v16','v8','v10','v13']}};
+const base={};BASE.forEach(b=>base['v'+b[0]]={n:b[2],sr:b[1],m:MUS[b[3]],e:EQ[b[4]],t:b[5]});
+const lib=id=>D.lib[id]||base[id]||{n:'Deleted exercise',sr:'',m:'',e:'',t:''};
+const libs=()=>Object.keys({...base,...D.lib}).map(id=>({id,...lib(id)})).filter(e=>!e.hidden);
+const circs=()=>Object.keys({...BC,...D.circuits}).map(id=>({id,...(D.circuits[id]||BC[id])})).filter(c=>!c.hidden);
+let S={v:'list',c:'',t:0,open:'',side:false,q:'',mus:'',eq:'',lt:'e',ed:null,add:false};
+const go=o=>{Object.assign(S,o);render();scrollTo(0,0)};
+
+/* ---- saving on this device ---- */
+let down=false,inst=null;const ready={clients:1},KEY='tagana-uzivo-v1',BK='tagana-uzivo-kopija';
+function load(){const o=JSON.parse(localStorage.getItem(KEY)||'{}');for(const k in D){for(const i in D[k])delete D[k][i];Object.assign(D[k],o[k]||{})}}
+try{load()}catch(e){down=true}
+function stat(){$('st').textContent=down?'Not saved!':'Saved on this device'}
+function store(){try{localStorage.setItem(KEY,JSON.stringify(D));down=false}catch(e){down=true}stat()}
+function save(kind,id){if(und){und=null;$('msg').hidden=true}const o=D[kind][id];if(o)o.u=Date.now();store()}
+addEventListener('storage',e=>{if(e.key===KEY){load();if((S.v==='client'||S.v==='live')&&!C())S.v='list';render()}});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e;if(S.v==='list'&&!S.add)render()});
+addEventListener('appinstalled',()=>{inst=null;if(S.v==='list'&&!S.add)render()});
+const bkInfo=()=>{let d='';try{d=localStorage.getItem(BK)||''}catch(e){}return d?'Last backup: '+dat(d):'No backup yet'};
+function restore(txt){const o=JSON.parse(txt);if(o.app!=='tagana-uzivo'||!o.data)throw 0;let n=0;
+ for(const c of Object.values(o.data.clients||{}))if(typeof c.name!=='string'||!Array.isArray(c.plan)||!c.plan.length||c.plan.some(t=>!Array.isArray(t.ex)))throw 0;
+ for(const k in D)for(const id in(o.data[k]||{})){const a=D[k][id],b=o.data[k][id];if(!a||(b.u||0)>(a.u||0)){D[k][id]=b;if(k==='clients')n++}}store();return n}
+
+/* ---- message and undo ---- */
+let und=null,mt;
+function say(m,u){und=u||null;$('mx').textContent=m;$('mu').hidden=!u;$('msg').hidden=false;clearTimeout(mt);mt=setTimeout(()=>$('msg').hidden=true,u?9000:3000)}
+const snap=(kind,id)=>({kind,id,o:clone(D[kind][id]),s:{v:S.v,c:S.c,t:S.t}});
+
+/* ---- sessions ---- */
+const C=()=>D.clients[S.c],T=()=>C()?.plan[S.t],put=()=>save('clients',S.c);
+const blank=()=>({name:'',type:'normal',rounds:3,work:40,rest:20,ex:[]});
+const mk=id=>({k:nid(),id,s:3,r:'10',kg:'',rest:60,note:''});
+const copyT=t=>({name:t.name,type:t.type,rounds:t.rounds,work:t.work,rest:t.rest,ex:t.ex.map(x=>({k:nid(),id:x.id,s:x.s,r:x.r,kg:x.kg,rest:x.rest,note:x.note}))});
+const nDone=c=>c.plan.filter(t=>t.done).length;
+const nextI=c=>{const i=c.plan.findIndex(t=>!t.done);return i<0?c.plan.length-1:i};
+const started=t=>!t.done&&(t.begun||t.ex.some(x=>x.log));
+function setsTxt(l){const g=[];l.forEach(z=>{const a=z.r+(z.kg?' × '+z.kg+' kg':''),p=g[g.length-1];p&&p[0]===a?p[1]++:g.push([a,1])});return g.map(p=>p[1]>1?p[1]+' sets of '+p[0]:p[0]).join(', ')}
+function last(c,id,not){let b=null;c.plan.forEach((t,i)=>{if(t.done&&i!==not)t.ex.forEach(x=>{const l=(x.log||[]).filter(z=>z.ok);if(x.id===id&&l.length&&(!b||t.done>=b.d))b={d:t.done,l}})});return b}
+const lastH=(c,id,not)=>{const b=last(c,id,not);return b?'<span class="last">Last time ('+dat(b.d)+'): '+esc(setsTxt(b.l))+'</span>':''};
+function expiry(c){if(!c.weeks||!c.start)return'';const e=plus(c.start,c.weeks);return(e<today()?'Expired ':'Valid until ')+dat(e)}
+
+const exSum=(t,x)=>(t.type==='circuit'?t.work+' s work'+(x.kg?' · '+x.kg+' kg':''):x.s+' × '+x.r+(x.kg?' · '+x.kg+' kg':'')+' · rest '+x.rest+' s')+(x.note?' · '+x.note:'');
+const cSum=c=>c.pkg+' · '+nDone(c)+' of '+c.plan.length+' done'+(expiry(c)?' · '+expiry(c):'');
+/* ---- views ---- */
+const inp=(id,l,f,v,x='')=>`<div><label for="${id}">${l}</label><input id="${id}" data-f="${f}" value="${esc(v)}" ${x}></div>`;
+const opts=(a,v)=>a.map(o=>{const[k,n]=Array.isArray(o)?o:[o,o];return`<option value="${esc(k)}"${String(k)===String(v)?' selected':''}>${esc(n)}</option>`}).join('');
+const pkOpts=Object.entries(PK).map(([k,p])=>[k,p[0]+' · '+pl(p[1],'session','sessions')]);
+function vList(){
+ const a=Object.entries(D.clients).sort((x,y)=>x[1].name.localeCompare(y[1].name,'en'));
+ let h='<div class="top"><h1>Clients</h1>'+(S.add?'':'<button class="btn" data-a="addc">New client</button>')+'</div>';
+ if(down)h+='<p class="warn">Your data is not being saved, because the browser is blocking storage. Don’t use a private window, and check the free space on this device.</p>';
+ if(S.add)h+=`<form class="card" id="fc"><h2>New client</h2><div class="g2"><div><label for="cn">Name</label><input id="cn" required autocomplete="off"></div><div><label for="cp">Package</label><select id="cp">${opts(pkOpts,'progress')}</select></div><div><label for="cs">Start date</label><input id="cs" type="date" value="${today()}"></div><div><label for="cl">Client’s language</label><select id="cl">${opts([['en','English'],['sr','Serbian']],'en')}</select></div></div><label for="cz">Goal and things to watch (optional)</label><textarea id="cz"></textarea><div class="row" style="margin-top:12px"><button class="btn">Create</button><button type="button" class="btn o" data-a="addx0">Cancel</button></div></form>`;
+ if(!ready.clients&&!a.length)return h+'<p>Loading…</p>';
+ if(!a.length&&!S.add)h+='<div class="card"><h2>No clients yet</h2><p>Add a client and choose a package to get one slot for each session. To see a filled-in plan first, open the example.</p><button class="btn t" data-a="demo">Open example</button></div>';
+ return h+'<div class="cls">'+a.map(([id,c])=>{const d=nDone(c),n=c.plan[nextI(c)];return`<button class="card cl" data-a="client" data-v="${esc(id)}"><span class="nm" style="font-size:20px">${esc(c.name)}</span><span class="mt">${d} of ${pl(c.plan.length,'session','sessions')} done${expiry(c)?' · '+expiry(c):''}</span><span class="dots">${c.plan.map(t=>`<i class="${t.done?'d':''}"></i>`).join('')}</span><span class="mt" style="margin-top:10px">${d===c.plan.length?'Package completed':'Next: '+(d+1)+'. '+esc(n.name||(n.ex.length?'untitled':'not planned yet'))}</span></button>`}).join('')+'</div>'+(S.add?'':`<div class="card" style="margin-top:20px"><h2>Backup</h2><p style="margin:0 0 12px">Your data is only on this device. Save a backup once a week. Use the same file to move clients to another device.</p><div class="row"><button class="btn t" data-a="bk">Save backup</button><button class="btn o" data-a="rs">Load backup</button>${inst?'<button class="btn" data-a="inst">Install app</button>':''}</div><span class="mt" style="margin-top:10px">${bkInfo()}</span></div>`);
+}
+function picker(act){
+ const q=S.q.toLowerCase(),l=libs().filter(e=>(!S.mus||e.m===S.mus)&&(!S.eq||e.e===S.eq)&&(e.n+' '+(e.sr||'')).toLowerCase().includes(q)).sort((a,b)=>a.n.localeCompare(b.n,'en'));
+ return`<label for="q">Search (English or Serbian)</label><input id="q" type="search" value="${esc(S.q)}" placeholder="e.g. squat"><div class="g2"><div><label for="fm">Muscles</label><select id="fm">${opts([['','All'],...MUS],S.mus)}</select></div><div><label for="fe">Equipment</label><select id="fe">${opts([['','All'],...EQ],S.eq)}</select></div></div><div style="margin-top:10px">${l.map(e=>`<div class="li"><span><span class="nm">${esc(e.n)}</span><span class="mt">${esc(e.m+' · '+e.e)}</span></span><button class="btn s ${act==='edl'?'o':'t'}" data-a="${act}" data-v="${esc(e.id)}" aria-label="${act==='edl'?'Edit':'Add'}: ${esc(e.n)}">${act==='edl'?'Edit':'Add'}</button></div>`).join('')||'<p>No matching exercise. You can add it in the Library.</p>'}</div>`;
+}
+function vClient(){
+ const c=C();if(!c)return'<p>Client not found.</p>';if(S.t>=c.plan.length)S.t=nextI(c);
+ const t=T(),circ=t.type==='circuit',others=[];
+ for(const id in D.clients)D.clients[id].plan.forEach((z,i)=>{if(z.ex.length&&!(id===S.c&&i===S.t))others.push([id+'|'+i,D.clients[id].name+' · '+(i+1)+'. '+(z.name||'untitled')])});
+ let h=`<div class="top"><div><button class="lnk" style="padding:0" data-a="nav" data-v="list">‹ All clients</button><h1 id="ch">${esc(c.name)}</h1><span class="mt" id="cb" style="margin-top:6px">${esc(cSum(c))}</span></div></div>`;
+ if(c.note)h+=`<p class="warn" style="white-space:pre-wrap">${esc(c.note)}</p>`;
+ h+='<div class="punch">'+c.plan.map((z,i)=>`<button data-a="t" data-v="${i}" class="${z.done?'d':z.ex.length?'':'e'}" aria-pressed="${i===S.t}" aria-label="Session ${i+1}${z.done?', done':z.ex.length?'':', empty'}">${z.done?'✓':i+1}</button>`).join('')+'</div>';
+ h+=`<details id="dc"><summary>Client and package details</summary><div class="card"><div class="g2">${inp('en','Name','c.name',c.name)}<div><label for="el">Client’s language</label><select id="el" data-f="c.lang">${opts([['en','English'],['sr','Serbian']],c.lang)}</select></div>${inp('es','Package start','c.start',c.start,'type="date"')}${inp('ew','Valid for (weeks)','c.weeks',c.weeks,'type="number" min="0"')}</div><label for="ez">Goal and things to watch</label><textarea id="ez" data-f="c.note">${esc(c.note)}</textarea><label for="np">Client bought a new package</label><div class="row" style="flex-wrap:nowrap"><select id="np">${opts(pkOpts,'progress')}</select><button class="btn t s" data-a="newp">Add</button></div><button class="lnk r" data-a="delc" style="margin-top:10px">Delete client</button></div></details>`;
+ h+='<div class="cols" style="margin-top:14px"><section>';
+ h+=`<div class="card"><h2>Session ${S.t+1}${t.done?' · done '+dat(t.done):''}</h2><div class="g2">${inp('tn1','Name','t.name',t.name,'placeholder="e.g. Legs and back"')}<div><label for="ty">Type</label><select id="ty" data-f="t.type">${opts([['normal','Sets and reps'],['circuit','Circuit']],t.type)}</select></div></div>${circ?'<div class="g3">'+inp('cr','Rounds','t.rounds',t.rounds,'type="number" min="1"')+inp('cw','Work (s)','t.work',t.work,'type="number" min="5"')+inp('ce','Rest (s)','t.rest',t.rest,'type="number" min="0"')+'</div>':''}
+ <div style="margin-top:12px">${t.ex.map((x,i)=>{const e=lib(x.id),o=S.open===x.k;return`<div class="x"><div class="xh"><button class="xt" data-a="open" data-v="${esc(x.k)}" aria-expanded="${o}"><span class="no">${i+1}</span><span><span class="nm">${esc(e.n)}</span><span class="mt" ${o?'id="xm"':''}>${esc(exSum(t,x))}</span>${lastH(c,x.id,S.t)}</span></button><button class="ic" data-a="up" data-v="${i}" aria-label="Move up" ${i?'':'disabled'}>↑</button><button class="ic" data-a="dn" data-v="${i}" aria-label="Move down" ${i<t.ex.length-1?'':'disabled'}>↓</button></div>${o?`<div class="ed"><div class="g2">${circ?'':inp('xs','Sets','x.s',x.s,'type="number" min="1" max="20"')+inp('xr','Reps','x.r',x.r)}${inp('xk','Weight (kg)','x.kg',x.kg,'inputmode="decimal"')}${circ?'':inp('xp','Rest (s)','x.rest',x.rest,'type="number" min="0"')}</div>${inp('xn','Note','x.note',x.note)}<button class="lnk r" data-a="delx" data-v="${i}">Remove exercise</button></div>`:''}</div>`}).join('')||'<p>This session is empty. Add exercises from the library, add a circuit, or copy an existing session.</p>'}</div>
+ <div class="row ph" style="margin-top:12px"><button class="btn t" data-a="side">${S.side?'Close library':'Add exercise'}</button></div></div>`;
+ h+=`<div class="card"><div class="row"><button class="btn" data-a="live" ${t.ex.length?'':'disabled'}>${t.done?'Open completed session':started(t)?'Continue session':'Start session'}</button><button class="btn o" data-a="txt" ${t.ex.length?'':'disabled'}>Copy for client (${c.lang==='sr'?'Serbian':'English'})</button></div><div class="row" style="margin-top:10px"><button class="btn t" data-a="pdf1" ${t.ex.length?'':'disabled'}>Export session to PDF</button><button class="btn o" data-a="pdfa" ${c.plan.some(z=>z.ex.length)?'':'disabled'}>Export full program to PDF</button></div>${t.done?'<button class="lnk" data-a="undone">Mark as not done</button>':''}</div>`;
+ h+=`<div class="card"><h2>Fill in faster</h2><label for="rp">Repeat the first sessions to the end of the package</label><div class="row" style="flex-wrap:nowrap"><select id="rp">${opts([1,2,3,4].filter(n=>n<c.plan.length).map(n=>[n,n===1?'First one only':'Rotate the first '+n]),Math.min(2,Math.max(1,c.plan.length-1)))}</select><button class="btn o s" data-a="rep" ${c.plan.length>1?'':'disabled'}>Fill</button></div>${others.length?`<label for="fr">Copy a session into this one</label><div class="row" style="flex-wrap:nowrap"><select id="fr">${opts(others)}</select><button class="btn o s" data-a="from">Copy</button></div>`:''}<p class="mt" style="margin:10px 0 0">Copying never changes completed sessions.</p></div></section>`;
+ h+=`<aside class="side card${S.side?' open':''}" id="side"><h2>Add to session ${S.t+1}</h2><details id="dk"><summary>Ready-made circuits</summary>${circs().map(k=>`<div class="li"><span><span class="nm">${esc(k.n)}</span><span class="mt">${cinfo(k)}</span></span><button class="btn s t" data-a="usec" data-v="${esc(k.id)}" aria-label="Add circuit: ${esc(k.n)}">Add</button></div>`).join('')}</details>${picker('addx')}</aside></div>`;
+ return h;
+}
+const cinfo=k=>pl(+k.rounds,'round','rounds')+' · '+k.work+' s work, '+k.rest+' s rest · '+pl(k.ex.length,'exercise','exercises');
+function vLive(){
+ const c=C(),t=T();if(!t)return'';const circ=t.type==='circuit';
+ let h=`<div class="top"><div><button class="lnk" style="padding:0" data-a="back">‹ Back to plan</button><h1>${esc(c.name)}</h1><span class="mt" style="margin-top:6px">Session ${S.t+1} of ${c.plan.length}${t.name?' · '+esc(t.name):''}</span></div>${circ?'<button class="btn" data-a="circ">Start circuit timer</button>':''}</div>`;
+ if(c.note)h+=`<p class="warn" style="white-space:pre-wrap">${esc(c.note)}</p>`;
+ if(circ)h+=`<div class="card"><h2>${cinfo(t)}</h2>`+t.ex.map((x,i)=>`<div class="li"><span class="row" style="flex-wrap:nowrap"><span class="no">${i+1}</span><span><span class="nm">${esc(lib(x.id).n)}</span><span class="mt">${esc([x.kg&&x.kg+' kg',x.note||lib(x.id).t].filter(Boolean).join(' · '))}</span></span></span></div>`).join('')+'</div>';
+ else h+='<div class="cls">'+t.ex.map((x,i)=>`<div class="card"><h2>${i+1}. ${esc(lib(x.id).n)}</h2><span class="mt">Plan: ${esc(x.s+' × '+x.r+(x.kg?' · '+x.kg+' kg':'')+' · rest '+x.rest+' s')}</span><span class="mt">${esc(x.note||lib(x.id).t)}</span>${lastH(c,x.id,S.t)}<div class="set h"><span></span><span>Reps</span><span>kg</span><span>Done</span></div>${(x.log||[]).map((z,j)=>`<div class="set"><b>${j+1}</b><input id="r${i}-${j}" data-l="${i}|${j}|r" value="${esc(z.r)}" aria-label="Reps, set ${j+1}"><input id="k${i}-${j}" data-l="${i}|${j}|kg" value="${esc(z.kg)}" inputmode="decimal" aria-label="Weight in kg, set ${j+1}"><button class="ok" id="o${i}-${j}" data-a="ok" data-v="${i}|${j}" aria-pressed="${!!z.ok}" aria-label="Set ${j+1} done">✓</button></div>`).join('')}<button class="lnk" data-a="adds" data-v="${i}">Add set</button></div>`).join('')+'</div>';
+ return h+`<div class="card" style="margin-top:14px"><div class="g2">${inp('ld','Session date','t.date',t.done||t.date||today(),'type="date"')}</div><label for="ln">Session notes</label><textarea id="ln" data-f="t.log" placeholder="e.g. increase the weight next time">${esc(t.log)}</textarea><button class="btn" style="margin-top:12px" data-a="fin">${t.done?'Save and close':'Finish session'}</button></div>`;
+}
+function vLib(){
+ let h='<div class="top"><h1>Library</h1></div>';const e=S.ed;
+ if(e&&e.kind==='lib')return h+`<form class="card" id="fl"><h2>${e.id?'Edit exercise':'New exercise'}</h2><div class="g2"><div><label for="l1">Name in English</label><input id="l1" required value="${esc(e.n)}"></div><div><label for="l2">Name in Serbian (optional)</label><input id="l2" value="${esc(e.sr)}"></div><div><label for="l3">Muscles</label><select id="l3">${opts(MUS,e.m)}</select></div><div><label for="l4">Equipment</label><select id="l4">${opts(EQ,e.e)}</select></div></div><label for="l5">Technique reminder</label><input id="l5" value="${esc(e.t)}"><div class="row" style="margin-top:14px"><button class="btn">Save</button><button type="button" class="btn o" data-a="edx">Cancel</button>${e.id?'<button type="button" class="lnk r" data-a="hide">Delete exercise</button>':''}</div></form>`;
+ if(e)return h+`<div class="cols"><div class="card"><h2>${e.id?'Edit circuit':'New circuit'}</h2>${inp('k1','Name','e.n',e.n)}<div class="g3">${inp('k2','Rounds','e.rounds',e.rounds,'type="number" min="1"')}${inp('k3','Work (s)','e.work',e.work,'type="number" min="5"')}${inp('k4','Rest (s)','e.rest',e.rest,'type="number" min="0"')}</div><div style="margin-top:12px">${e.ex.map((id,i)=>`<div class="li"><span class="nm">${i+1}. ${esc(lib(id).n)}</span><button class="ic" data-a="kdel" data-v="${i}" aria-label="Remove ${esc(lib(id).n)}">✕</button></div>`).join('')||'<p>Add exercises from the list.</p>'}</div><div class="row" style="margin-top:14px"><button class="btn" data-a="ksave">Save</button><button class="btn o" data-a="edx">Cancel</button>${e.id?'<button class="lnk r" data-a="hide">Delete circuit</button>':''}</div></div><div class="card">${picker('kadd')}</div></div>`;
+ h+=`<div class="chips"><button data-a="lt" data-v="e" aria-pressed="${S.lt==='e'}">Exercises</button><button data-a="lt" data-v="c" aria-pressed="${S.lt==='c'}">Circuits</button></div>`;
+ return h+(S.lt==='e'?'<button class="btn t" data-a="newl">New exercise</button><div class="card" style="margin-top:14px">'+picker('edl')+'</div>':'<button class="btn t" data-a="newk">New circuit</button><div class="card" style="margin-top:14px">'+circs().map(k=>`<div class="li"><span><span class="nm">${esc(k.n)}</span><span class="mt">${cinfo(k)}</span></span><button class="btn s o" data-a="edk" data-v="${esc(k.id)}">Edit</button></div>`).join('')+'</div>');
+}
+function render(){
+ const f=document.activeElement,id=f&&f.id,p=f&&f.selectionStart,op=[...app.querySelectorAll('details[open]')].map(x=>x.id),sc=$('side')?.scrollTop;
+ app.innerHTML={list:vList,client:vClient,live:vLive,lib:vLib}[S.v]();
+ op.forEach(i=>{if($(i))$(i).open=true});if(sc&&$('side'))$('side').scrollTop=sc;
+ if(id&&app.contains($(id))){$(id).focus({preventScroll:true});try{$(id).setSelectionRange(p,p)}catch(e){}}
+ $('nl').setAttribute('aria-pressed',S.v!=='lib');$('nb').setAttribute('aria-pressed',S.v==='lib');
+}
+
+/* ---- timer ---- */
+let tm=null,au=null;
+const beep=(f=880,n=.18)=>{try{const o=au.createOscillator(),g=au.createGain();o.frequency.value=f;g.gain.value=.25;o.connect(g).connect(au.destination);o.start();o.stop(au.currentTime+n)}catch(e){}};
+function timer(ph){try{au=au||new AudioContext();au.resume()}catch(e){}tm={ph,i:0,end:Date.now()+ph[0].d*1000,left:0};tick()}
+function step(){tm.i++;if(tm.i>=tm.ph.length){beep(1100,.6);tm=null;say('Time is up');}else{beep(tm.ph[tm.i].w?1000:600,.3);tm.end=Date.now()+tm.ph[tm.i].d*1000;if(tm.left)tm.left=tm.ph[tm.i].d*1000}tick()}
+function tick(){$('tm').hidden=!tm;if(!tm)return;const l=tm.left||tm.end-Date.now();if(l<=0){step();return}const s=Math.ceil(l/1000),p=tm.ph[tm.i];$('tt').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');$('tn').textContent=p.n;$('tm').className=p.w?'w':'';$('tp').textContent=tm.left?'Resume':'Pause'}
+setInterval(()=>{if(tm&&!tm.left)tick()},200);
+
+function clientText(c,t,i){
+ const en=c.lang!=='sr',nm=x=>en?lib(x.id).n:(lib(x.id).sr||lib(x.id).n);
+ const L=[(en?'Session ':'Trening ')+(i+1)+(t.name?': '+t.name:'')];
+ if(t.type==='circuit')L.push(en?`${t.rounds} rounds, ${t.work} s work, ${t.rest} s rest`:`Krugova: ${t.rounds}, rad ${t.work} s, odmor ${t.rest} s`);
+ L.push('');t.ex.forEach((x,j)=>{const l=(x.log||[]).filter(z=>z.ok);L.push((j+1)+'. '+nm(x)+(t.type==='circuit'?(x.kg?', '+x.kg+' kg':''):t.done&&l.length?': '+l.map(z=>z.r+(z.kg?' × '+z.kg+' kg':'')).join(', '):': '+x.s+' × '+x.r+(x.kg?', '+x.kg+' kg':'')))});
+ return L.join('\n');
+}
+/* ---- PDF ---- */
+function makePdf(c,list){
+ const d=new jspdf.jsPDF({unit:'mm',format:'a4',compress:true}),en=c.lang!=='sr',W=210,M=15,mag='#a3267f',ink='#1f1b24',mut='#655c69';
+ for(const w of['normal','bold']){d.addFileToVFS(w+'.ttf',PDFFONT[w]);d.addFont(w+'.ttf','OS',w)}
+ const L=en?{s:'Session',of:'of',x:'Exercise',sr:'Sets × reps',kg:'Weight',re:'Rest',done:'Completed',plan:'Training plan',r:'Rounds',w:'Work',e:'Rest',p:'Page'}:{s:'Trening',of:'od',x:'Vežba',sr:'Serije × pon.',kg:'Težina',re:'Pauza',done:'Odrađen',plan:'Plan treninga',r:'Krugova',w:'Rad',e:'Odmor',p:'Strana'};
+ const clean=v=>String(v??'').replace(/[^\u0020-\u017f\u0400-\u045f\u2013\u2014\u2018\u2019\u201c-\u201e\u2022\u2026\u20ac\n]/g,'');
+ const tx=(v,x,y,z,w='normal',col=ink,o)=>{d.setFont('OS',w);d.setFontSize(z);d.setTextColor(col);d.text(Array.isArray(v)?v:clean(v),x,y,o)};
+ const wrap=(v,w,z,b='normal')=>{d.setFont('OS',b);d.setFontSize(z);return d.splitTextToSize(clean(v),w)};
+ const day=v=>{if(en)return dat(v);const p=v.split('-');return +p[2]+'.'+ +p[1]+'.'+p[0]+'.'};
+ let y=0;
+ const top=()=>{d.setFillColor(mag);d.rect(0,0,W,24,'F');tx('TAGANA',M,15.5,20,'bold','#ffffff');tx(L.plan,W-M,15.2,11,'normal','#ffffff',{align:'right'});y=38};
+ const need=h=>{if(y+h>280){d.addPage();top()}};
+ top();const nl=wrap(c.name,W-2*M,22,'bold');tx(nl,M,y,22,'bold');y+=nl.length*9+4;
+ for(const i of list){const t=c.plan[i],circ=t.type==='circuit';
+  const ti=wrap(L.s+' '+(i+1)+(t.name?': '+t.name:''),W-2*M,15,'bold');need(ti.length*7+34);
+  tx(ti,M,y,15,'bold',mag);y+=ti.length*7;
+  const sub=[t.done&&L.done+' '+day(t.done),circ&&`${L.r}: ${t.rounds}   ${L.w}: ${t.work} s   ${L.e}: ${t.rest} s`].filter(Boolean).join('   ');
+  if(sub){tx(sub,M,y,10.5,'normal',mut);y+=6}
+  const X=circ?[M+10,165]:[M+10,113,150,176],nw=X[1]-X[0]-6;
+  const head=()=>{d.setFillColor('#f7eef4');d.rect(M,y,W-2*M,8,'F');(circ?[L.x,L.kg]:[L.x,L.sr,L.kg,L.re]).forEach((h,k)=>tx(h,X[k],y+5.5,9.5,'bold','#8a1e6b'));y+=8};head();
+  t.ex.forEach((x,j)=>{const e=lib(x.id),l=t.done?(x.log||[]).filter(z=>z.ok):[];
+   const n=wrap(en?e.n:e.sr||e.n,nw,11.5,'bold'),nt=x.note||(en?e.t:''),no=nt?wrap(nt,nw,9.5):[];
+   const same=l.length&&l.every(z=>z.r===l[0].r&&z.kg===l[0].kg);
+   const reps=wrap(l.length?(same?l.length+' × '+l[0].r:l.map(z=>z.r).join(', ')):x.s+' × '+x.r,circ?20:33,11.5),kgv=l.length?(same?l[0].kg:l.some(z=>z.kg)?l.map(z=>z.kg||'–').join(', '):''):x.kg,kg=wrap(kgv?kgv+' kg':'–',circ?28:23,11.5);
+   const h=Math.max(n.length*5.4+no.length*4.4,(circ?1:reps.length)*5.4,kg.length*5.4)+5.5;
+   if(y+h>280){d.addPage();top();head()}
+   tx(String(j+1),M+2.5,y+6,11,'bold',mag);tx(n,X[0],y+6,11.5,'bold');if(no.length)tx(no,X[0],y+6+n.length*5.4-.6,9.5,'normal',mut);
+   if(!circ){tx(reps,X[1],y+6,11.5);tx(kg,X[2],y+6,11.5);tx(x.rest+' s',X[3],y+6,11.5)}else tx(kg,X[1],y+6,11.5);
+   y+=h;d.setDrawColor('#dccfd8');d.setLineWidth(.2);d.line(M,y,W-M,y)});
+  y+=13}
+ const N=d.getNumberOfPages();for(let p=1;p<=N;p++){d.setPage(p);tx('taganafit.com',M,290,9,'normal',mut);tx(L.p+' '+p+' '+L.of+' '+N,W-M,290,9,'normal',mut,{align:'right'})}
+ return d}
+async function pdf(list){const c=C();let d;if(!window.jspdf||!window.PDFFONT)return say('PDF is still loading, try again in a moment');
+ try{d=makePdf(c,list)}catch(e){return say('The PDF could not be created')}
+ const one=list.length===1,nm=['Tagana',c.name,one?(c.lang==='sr'?'Trening ':'Session ')+(list[0]+1):(c.lang==='sr'?'Program':'Program')].join(' ').replace(/[^\p{L}\p{N} _.-]/gu,'').replace(/\s+/g,' ')+'.pdf';
+ const b=d.output('blob');
+ if(matchMedia('(pointer:coarse)').matches&&navigator.canShare){const f=new File([b],nm,{type:'application/pdf'});if(navigator.canShare({files:[f]}))try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}
+ const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=nm;a.click();setTimeout(()=>URL.revokeObjectURL(u),20000);say('PDF saved to your Downloads folder')}
+
+function openLive(){const c=C(),t=T();if(!t.done){t.begun=true;if(t.type!=='circuit')t.ex.forEach(x=>{const b=last(c,x.id,S.t);x.log=x.log||[];while(x.log.length<(+x.s||1)){const p=b&&(b.l[x.log.length]||b.l[b.l.length-1]);x.log.push({r:String(x.r),kg:x.kg||(p?p.kg:''),ok:false})}});put()}go({v:'live'})}
+
+const A={
+ bk(){const u=URL.createObjectURL(new Blob([JSON.stringify({app:'tagana-uzivo',data:D})],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='tagana-1-on-1-backup-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),5000);try{localStorage.setItem(BK,today())}catch(e){}render();say('Backup saved to your Downloads folder')},
+ rs(){$('rf').click()},async inst(){if(inst){inst.prompt();inst=null;render()}},
+ nav:v=>go({v,ed:null,add:false,q:'',mus:'',eq:'',side:false}),
+ addc(){S.add=true;render();$('cn').focus()},addx0(){S.add=false;render()},
+ client(v){go({v:'client',c:v,t:nextI(D.clients[v]),open:'',side:false,q:'',mus:'',eq:''})},
+ t(v){S.t=+v;S.open='';render()},
+ open(v){S.open=S.open===v?'':v;render()},
+ side(){S.side=!S.side;render();if(S.side)$('side').scrollIntoView({block:'start'})},
+ addx(v){const x=mk(v);T().ex.push(x);put();render();say('Added: '+lib(v).n)},
+ usec(v){const k=circs().find(z=>z.id===v),u=snap('clients',S.c),t=T();Object.assign(t,{type:'circuit',rounds:k.rounds,work:k.work,rest:k.rest,name:t.name||k.n});k.ex.forEach(id=>t.ex.push(mk(id)));put();render();say('Circuit added: '+k.n,u)},
+ up(v){const e=T().ex;e.splice(+v-1,0,e.splice(+v,1)[0]);put();render()},
+ dn(v){const e=T().ex;e.splice(+v+1,0,e.splice(+v,1)[0]);put();render()},
+ delx(v){const u=snap('clients',S.c);T().ex.splice(+v,1);put();render();say('Exercise removed',u)},
+ rep(){const c=C(),n=+$('rp').value,u=snap('clients',S.c);let k=0;if(c.plan.slice(0,n).some(t=>!t.ex.length))return say('Plan '+(n===1?'the first session':'the first '+n+' sessions')+' first');c.plan.forEach((t,i)=>{if(i>=n&&!t.done&&!started(t)){c.plan[i]=copyT(c.plan[i%n]);k++}});put();render();say('Filled in: '+pl(k,'session','sessions'),u)},
+ from(){const[id,i]=$('fr').value.split('|'),t=T();if(t.done||started(t))return say('This session has already been started or completed');const u=snap('clients',S.c);C().plan[S.t]=copyT(D.clients[id].plan[+i]);put();render();say('Session copied',u)},
+ newp(){const c=C(),p=PK[$('np').value],u=snap('clients',S.c),f=c.plan.length;for(let i=0;i<p[1];i++)c.plan.push(blank());c.pkg=p[0];c.start=today();c.weeks=p[2];S.t=f;put();render();say('Added: '+pl(p[1],'session','sessions'),u)},
+ delc(){const u=snap('clients',S.c);delete D.clients[S.c];save('clients',S.c);go({v:'list'});say('Client deleted',u)},
+ undone(){const t=T();t.date=t.done;t.done='';put();render()},
+ async txt(){const s=clientText(C(),T(),S.t);try{await navigator.clipboard.writeText(s);say('Copied. Paste it into a message to your client.')}catch(e){say('Copying didn’t work in this browser')}},
+ pdf1:()=>pdf([S.t]),pdfa:()=>pdf(C().plan.map((t,i)=>t.ex.length?i:-1).filter(i=>i>=0)),
+ live:openLive,back(){tm=null;tick();go({v:'client'})},
+ ok(v){const[i,j]=v.split('|').map(Number),x=T().ex[i],z=x.log[j];z.ok=!z.ok;put();render();if(z.ok&&!T().done&&+x.rest>0){const more=x.log.some(q=>!q.ok);if(more||i<T().ex.length-1)timer([{n:'Rest'+(more?'':', next: '+lib(T().ex[i+1].id).n),d:+x.rest}])}},
+ adds(v){const l=T().ex[+v].log||(T().ex[+v].log=[]),p=l[l.length-1];l.push({r:p?p.r:'10',kg:p?p.kg:'',ok:false});put();render()},
+ circ(){const t=T(),ph=[{n:'Get ready: '+lib(t.ex[0].id).n,d:5}],N=+t.rounds||1;for(let r=1;r<=N;r++)t.ex.forEach((x,i)=>{ph.push({n:'Round '+r+' of '+N+': '+lib(x.id).n,d:+t.work||30,w:1});const nx=t.ex[i+1]||(r<N&&t.ex[0]);if(nx&&+t.rest>0)ph.push({n:'Rest, next: '+lib(nx.id).n,d:+t.rest})});timer(ph)},
+ fin(){const c=C(),t=T(),was=t.done,u=snap('clients',S.c);if(!was&&t.type!=='circuit'&&!t.ex.some(x=>(x.log||[]).some(z=>z.ok)))return say('Mark at least one set as done');t.done=$('ld').value||today();delete t.date;tm=null;tick();put();go({v:'client',t:was?S.t:nextI(c)});if(!was){u.s.v='live';say('Session finished. Remaining: '+(c.plan.length-nDone(c)),u)}},
+ lt(v){S.lt=v;render()},
+ newl(){go({ed:{kind:'lib',n:S.q,sr:'',m:S.mus||MUS[0],e:S.eq||EQ[0],t:''}})},edl(v){go({ed:{kind:'lib',id:v,...clone(lib(v))}})},
+ newk(){go({q:'',mus:'',eq:'',ed:{kind:'circuits',n:'',rounds:3,work:40,rest:20,ex:[]}})},edk(v){go({q:'',mus:'',eq:'',ed:{kind:'circuits',...clone(circs().find(k=>k.id===v))}})},
+ edx(){go({ed:null})},kadd(v){S.ed.ex.push(v);render();say('Added: '+lib(v).n)},kdel(v){S.ed.ex.splice(+v,1);render()},
+ ksave(){const e=S.ed;if(!e.n.trim()||!e.ex.length)return say('Enter a name and add at least one exercise');const id=e.id||nid();D.circuits[id]={n:e.n,rounds:+e.rounds,work:+e.work,rest:+e.rest,ex:e.ex};save('circuits',id);go({ed:null});say('Circuit saved')},
+ hide(){const e=S.ed;const o=clone(e);delete o.kind;delete o.id;const u={kind:e.kind,id:e.id,o,s:{v:'lib'}};D[e.kind][e.id]={...o,hidden:true};save(e.kind,e.id);go({ed:null});say('Deleted from library',u)},
+ undo(){if(!und)return;const n=und;D[n.kind][n.id]=n.o;save(n.kind,n.id);go(n.s)},
+ tpause(){if(!tm)return;if(tm.left){tm.end=Date.now()+tm.left;tm.left=0}else tm.left=Math.max(1,tm.end-Date.now());tick()},tskip(){if(tm)step()},tstop(){tm=null;tick()},
+ demo(){const id=nid(),w=(n,a)=>({...blank(),name:n,ex:a.map(q=>({...mk('v'+q[0]),s:q[1],r:q[2],kg:q[3]||''}))});
+  const a=w('Legs and back',[[37,3,'10','30'],[45,3,'10','20'],[17,3,'12','25'],[23,3,'30 s']]),b=w('Upper body and glutes',[[3,3,'10','10'],[46,3,'12','25'],[20,3,'12','40'],[48,3,'10','7.5']]);
+  const plan=[...Array(10)].map((_,i)=>copyT(i%2?b:a));plan[0].done=today();plan[0].ex.forEach(x=>x.log=[0,1,2].map(()=>({r:x.r,kg:x.kg,ok:true})));
+  D.clients[id]={name:'Example client',pkg:'Progress',start:today(),weeks:10,lang:'en',note:'Example, feel free to delete it.\nGoal: full-body strength.',plan};save('clients',id);A.client(id)}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b.dataset.v)});
+$('rf').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const n=restore(await f.text());go({v:'list'});say(n?'Clients loaded: '+n:'You already have everything from this backup')}catch(x){say('This is not a valid backup file')}});
+document.addEventListener('submit',e=>{e.preventDefault();
+ if(e.target.id==='fc'){const n=$('cn').value.trim();if(!n)return;const p=PK[$('cp').value],id=nid();D.clients[id]={name:n,pkg:p[0],start:$('cs').value||today(),weeks:p[2],lang:$('cl').value,note:$('cz').value.trim(),plan:[...Array(p[1])].map(blank)};save('clients',id);S.add=false;A.client(id)}
+ if(e.target.id==='fl'){const id=S.ed.id||nid(),n=$('l1').value.trim();if(!n)return;D.lib[id]={n,sr:$('l2').value.trim(),m:$('l3').value,e:$('l4').value,t:$('l5').value.trim()};save('lib',id);go({ed:null});say('Exercise saved')}});
+document.addEventListener('input',e=>{const el=e.target,f=el.dataset.f;
+ if(el.id==='q'){S.q=el.value;render();return}if(el.id==='fm'){S.mus=el.value;render();return}if(el.id==='fe'){S.eq=el.value;render();return}
+ if(el.dataset.l){const[i,j,k]=el.dataset.l.split('|');T().ex[+i].log[+j][k]=el.value;put();return}
+ if(!f)return;const[o,k]=f.split('.');
+ if(o==='e'){S.ed[k]=el.value;return}
+ if(f==='t.date'&&T().done){return}
+ const g=o==='c'?C():o==='t'?T():T().ex.find(x=>x.k===S.open);if(!g)return;g[k]=el.type==='number'?+el.value:el.value;put();if(f==='t.type')render();else if(S.v==='client'){$('ch').textContent=C().name;$('cb').textContent=cSum(C());if($('xm'))$('xm').textContent=exSum(T(),T().ex.find(x=>x.k===S.open))}});
+
+render();stat();
+try{navigator.storage?.persist?.()}catch(e){}
+if('serviceWorker' in navigator&&location.protocol==='https:'||location.hostname==='localhost')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script><script src="pdf-font.js" defer></script><script src="jspdf.js" defer></script>
+</body></html>
